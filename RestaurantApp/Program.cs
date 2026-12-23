@@ -1,4 +1,5 @@
-﻿using System;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -16,11 +17,12 @@ namespace RestaurantApp
             //Console.WriteLine("Phichanin");
 
             List<Restaurant> restaurants = new List<Restaurant>
-        {
-            new Restaurant(1, "Quanjude Roast Duck", "Beijing Cuisine", 4.5),
-            new Restaurant(2, "Donglaishun Hot Pot", "Hot Pot", 4.6),
-            new Restaurant(3, "Din Tai Fung", "Taiwanese Cuisine", 4.7)
-        };
+            {
+                new Restaurant(1, "Quanjude Roast Duck", "Beijing Cuisine", 4.5),
+                new Restaurant(2, "Donglaishun Hot Pot", "Hot Pot", 4.6),
+                new Restaurant(3, "Din Tai Fung", "Taiwanese Cuisine", 4.7),
+                new Restaurant(4, "Huguosi Snacks", "Snacks", 4.2)
+            };
 
             ShowRestaurants(restaurants);
             AddRestaurant(restaurants);     // A
@@ -62,13 +64,30 @@ namespace RestaurantApp
             Console.WriteLine("เพิ่มร้านเรียบร้อย");
             ShowRestaurants(restaurants);
         }
-        static void ShowGoodRating(List<Restaurant> restaurants) { }
+
+        static void ShowGoodRating(List<Restaurant> restaurants)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== ร้านอาหารคะแนนดี (4.5 ขึ้นไป) ===");
+
+            const double MinRating = 4.5;
+
+            List<Restaurant> goodRestaurants = restaurants
+                .Where(r => r.Rate >= MinRating)
+                .ToList();
+
+            foreach (var r in goodRestaurants)
+            {
+                Console.WriteLine($"{r.ID}. {r.Name} ({r.Type}) - {r.Rate}");
+            }
+        }
+
         static void ShowSummary(List<Restaurant> restaurants) { }
     }
-    public class Restaurant
 
+    public class Restaurant
     {
-        public int ID { get; set; }          // เดิมเป็น string ต้องเป็น int
+        public int ID { get; set; }
         public string Name { get; set; }
         public string Type { get; set; }
         public double Rate { get; set; }
@@ -80,6 +99,5 @@ namespace RestaurantApp
             this.Type = type;
             this.Rate = rate;
         }
-
     }
 }
